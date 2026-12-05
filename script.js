@@ -388,6 +388,88 @@
     return ok;
   }
 
+
+  /* Commission calculator */
+  var calc = document.getElementById("comissao-calc");
+  if (calc) {
+    var valorInput = calc.querySelector('[name="contrato"]');
+    var valorRange = calc.querySelector('[name="contrato-range"]');
+    var mesesRange = calc.querySelector('[name="meses"]');
+    var mesesOut = calc.querySelector("[data-meses-label]");
+    var firstOut = calc.querySelector("[data-first]");
+    var renewOut = calc.querySelector("[data-renew]");
+    var renewMeta = calc.querySelector("[data-renew-meta]");
+    var totalOut = calc.querySelector("[data-total]");
+
+    var MIN = 10000;
+    var MAX = 500000;
+    var STEP = 5000;
+
+    function formatBRL(n) {
+      return "R$ " + Math.round(n).toLocaleString("pt-BR");
+    }
+
+    function parseValor(v) {
+      var digits = String(v).replace(/\D/g, "");
+      var n = parseInt(digits, 10);
+      if (!n) return NaN;
+      return n;
+    }
+
+    function clampValor(n) {
+      n = Math.round(n / STEP) * STEP;
+      return Math.min(MAX, Math.max(MIN, n));
+    }
+
+    function update(fromText) {
+      var valor = Number(valorRange.value);
+      if (fromText === "text") {
+        var parsed = parseValor(valorInput.value);
+        if (!isNaN(parsed)) valor = clampValor(parsed);
+        else valor = clampValor(valor);
+      } else {
+        valor = clampValor(valor);
+      }
+      var meses = Math.min(12, Math.max(1, parseInt(mesesRange.value, 10) || 6));
+      var first = valor * 0.1;
+      var renewals = Math.max(0, meses - 1);
+      var renew = valor * 0.05 * renewals;
+      var total = first + renew;
+
+      valorRange.value = String(valor);
+      if (valorInput && fromText !== "typing") valorInput.value = formatBRL(valor);
+      if (mesesOut) mesesOut.textContent = meses === 1 ? "1 mês" : meses + " meses";
+      if (firstOut) firstOut.textContent = formatBRL(first);
+      if (renewOut) renewOut.textContent = formatBRL(renew);
+      if (renewMeta) {
+        renewMeta.textContent =
+          renewals === 0
+            ? "(sem renovação)"
+            : renewals === 1
+              ? "(1 renovação × 5%)"
+              : "(" + renewals + " renovações × 5%)";
+      }
+      if (totalOut) totalOut.textContent = formatBRL(total);
+    }
+
+    if (valorRange) valorRange.addEventListener("input", function () { update(); });
+    if (mesesRange) mesesRange.addEventListener("input", function () { update(); });
+    if (valorInput) {
+      valorInput.addEventListener("focus", function () {
+        var parsed = parseValor(valorInput.value);
+        if (!isNaN(parsed)) valorInput.value = String(parsed);
+      });
+      valorInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          valorInput.blur();
+        }
+      });
+      valorInput.addEventListener("blur", function () { update("text"); });
+    }
+    update();
+  }
+
   /* Back to top */
   var backTop = document.querySelector(".back-top");
   function onScrollTop() {
