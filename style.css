@@ -1195,3 +1195,25 @@ a.btn[data-wa]:hover {
   .device-screen::after, .ui-line i, .shine-card::after, .orbit-icon, .sat { animation: none !important; }
   .tilt-card { transform: none !important; }
 }
+
+/* Privacy: shared tech palette, static grid and readable legal content. */
+.privacy-page {
+  background-image: radial-gradient(ellipse at 15% 8%, rgba(62,224,197,.08), transparent 45%), radial-gradient(ellipse at 90% 30%, rgba(123,140,255,.08), transparent 45%), linear-gradient(rgba(123,140,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(123,140,255,.035) 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+}
+.privacy-page .legal { padding: clamp(1.5rem, 5vw, 4rem) 0 4rem; }
+.privacy-page .legal > .wrap {
+  max-width: 880px;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border: 1px solid var(--line-strong);
+  border-top: 2px solid var(--cyan);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, rgba(62,224,197,.04), transparent 40%), var(--bg-alt);
+  box-shadow: var(--shadow), 0 0 35px rgba(62,224,197,.04);
+  overflow-wrap: anywhere;
+}
+.privacy-page .legal h1 { color: var(--ink); line-height: 1.15; letter-spacing: -.035em; }
+.privacy-page .legal h2 { padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--ink); }
+.privacy-page .legal .updated { padding-bottom: 1rem; color: var(--muted); }
+.privacy-page .legal .back { color: var(--cyan); }
+.privacy-page .legal li::marker { color: var(--cyan); }
