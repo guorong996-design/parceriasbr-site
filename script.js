@@ -4,7 +4,7 @@
 
   var EMAIL = "jose@parceriasbr.com";
   var WA_URL =
-    "https://wa.me/60177869724?text=" +
+    "https://wa.me/60147957033?text=" +
     encodeURIComponent("Olá! Recebi um e-mail da Parcerias BR e queria saber mais.");
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
